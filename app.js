@@ -142,7 +142,10 @@
   /* ---------- عرض الهدية ---------- */
   var timer = 0, shown = false;
   function renderGift(d) {
+    if (timer) { clearInterval(timer); timer = 0; }
+    shown = false;
     builder.hidden = true; gift.hidden = false;
+    opened.hidden = true; locked.hidden = false;
     var to = (d.to || '').trim() || 'صاحبي';
     var from = (d.from || '').trim() || 'حد بيحبك';
     $('l-to').textContent = to;
@@ -153,16 +156,22 @@
 
     if (Date.now() >= UNLOCK) reveal();
     else { timer = setInterval(tick, 1000); tick(); }
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden && !shown) tick();
-    });
+    window.scrollTo(0, 0);
   }
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && !shown && !gift.hidden) tick();
+  });
+  window.addEventListener('hashchange', function () {
+    var h = readGift();
+    if (h && !h.broken) renderGift(h);
+  });
   function reveal() {
     if (shown) return;
     shown = true;
     if (timer) { clearInterval(timer); timer = 0; }
     locked.hidden = true;
     opened.hidden = false;
+    window.scrollTo(0, 0);
     document.title = 'كل سنة وانت طيب 🎁';
     fireworks();
     setTimeout(fireworks, 1600);
