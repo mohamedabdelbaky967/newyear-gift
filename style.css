@@ -20,8 +20,8 @@ body{
 .sky::before{
   content:'';position:absolute;inset:-6%;
   background:url(photos/night.jpg) center/cover no-repeat;
-  filter:blur(22px) saturate(.45) brightness(.38);
-  opacity:.24;
+  filter:blur(30px) saturate(.4) brightness(.32);
+  opacity:.18;
 }
 .sky::after{
   content:'';position:absolute;inset:0;
@@ -99,7 +99,7 @@ h1.big{
 .fine{font-size:12.5px;color:rgba(247,240,227,.45);line-height:1.8;margin:12px 0 0}
 
 /* gift box */
-.box{position:relative;display:flex;justify-content:center;align-items:center;height:196px;margin:4px 0 6px}
+.box{position:relative;display:flex;justify-content:center;align-items:center;height:178px;margin:0}
 .box-glow{
   position:absolute;width:190px;height:190px;border-radius:50%;
   background:radial-gradient(circle, rgba(239,195,131,.22), rgba(239,195,131,0) 66%);
