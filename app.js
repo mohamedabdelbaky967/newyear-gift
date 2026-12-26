@@ -72,7 +72,7 @@
     }
     for (i = parts.length - 1; i >= 0; i--) {
       var p = parts[i];
-      p.x += p.vx; p.y += p.vy; p.vy += 0.021; p.vx *= 0.992; p.vy *= 0.992; p.life -= 1;
+      p.x += p.vx; p.y += p.vy; p.vy += 0.016; p.vx *= 0.992; p.vy *= 0.992; p.life -= 1;
       if (p.life <= 0) { parts.splice(i, 1); continue; }
       var k = p.life / p.max;
       ctx.globalAlpha = Math.max(0, k);
@@ -98,7 +98,7 @@
     if (!cv || still) return;
     var cols = ['#f7dcaa', '#efc383', '#ffffff', '#e8a9a0', '#cfe0ff'];
     for (var i = 0; i < count; i++) {
-      var a = Math.random() * 6.2832, v = Math.random() * 2.6 + 1.2, life = 55 + Math.random() * 45;
+      var a = Math.random() * 6.2832, v = Math.random() * 2.2 + 1.0, life = 95 + Math.random() * 55;
       parts.push({
         x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 0.55,
         r: Math.random() * 1.3 + 0.5, life: life, max: life,
